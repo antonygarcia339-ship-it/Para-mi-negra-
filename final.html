@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Te Amo 💘</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    text-align:center;
+    background:url("nosotros.jpeg") center/cover no-repeat;
+    height:100vh;
+    color:white;
+}
+
+#box{
+    background:rgba(0,0,0,0.6);
+    padding:25px;
+    border-radius:25px;
+    width:90%;
+    max-width:350px;
+    margin:auto;
+    position:relative;
+    top:50%;
+    transform:translateY(-50%);
+    box-shadow:0 0 25px hotpink;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Música -->
+<audio id="musicaFinal" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<div id="box">
+
+<h1>Gracias mi amor 😍💖</h1>
+
+<p id="diasFinal"></p>
+
+<p>
+Prometo cuidarte siempre y hacerte demasiado feliz negrita❤️<br>
+Me encantas como no te imaginas mi amor y realmente quiero una eternidad contigo ❤️‍🩹<br>
+TE AMOOO DEMASIADOOOO MI NENAAA❤️‍🩹
+</p>
+
+</div>
+
+<script>
+
+/* DÍAS JUNTOS */
+let inicio = new Date("2024-06-20");
+let hoy = new Date();
+
+let diferencia = hoy - inicio;
+let dias = Math.floor(diferencia / (1000*60*60*24));
+
+document.getElementById("diasFinal").innerHTML =
+"💘 Llevamos " + dias + " días juntos 💘";
+
+
+/* CONTINUAR MÚSICA */
+let audio = document.getElementById("musicaFinal");
+
+let tiempo = localStorage.getItem("tiempoMusica");
+
+if(tiempo){
+    audio.currentTime = tiempo;
+}
+
+audio.play();
+
+</script>
+
+</body>
+</html>
